@@ -1,0 +1,31 @@
+[build-system]
+requires = ['setuptools']
+build-backend = 'setuptools.build_meta'
+
+[project]
+name = 'expected-values'
+authors = [{name = 'Aki', email = 'Aki@example.com'}]
+version = '2025.0.1'
+# python 3.13.4 pip 25.2
+dependencies = [
+  'flask',
+  'gunicorn',
+  'Flask-WTF', 
+  'matplotlib', 
+  'pandas', 
+  'google-auth',
+  'gspread'
+]
+
+[project.optional-dependencies]
+test = ['pytest', 'pytest-cov']
+dev = ['flake8', 'mypy']
+
+[tool.setuptools.package-dir]
+expected_values = 'expected-values'
+
+
+# Tom's Obvious, Minimal Language.
+# https://packaging.python.org/ja/latest/guides/writing-pyproject-toml/
+# pip install -e .
+# pip install your-project-name[test]
